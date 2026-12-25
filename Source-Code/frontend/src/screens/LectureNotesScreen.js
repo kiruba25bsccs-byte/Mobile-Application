@@ -16,7 +16,6 @@ import * as Clipboard from 'expo-clipboard';
 import { Ionicons } from '@expo/vector-icons';
 import { useLectures } from '../context/LectureContext';
 import { useSettings } from '../context/SettingsContext';
-import { API_BASE_URL } from '../services/api';
 import { formatDate, buildShareableText, normalizeSearch } from '../utils/lectureUtils';
 import { showAlert, confirmAction } from '../utils/dialogs';
 import ExpandableSection from '../components/ExpandableSection';
@@ -321,9 +320,7 @@ export default function LectureNotesScreen({ route, navigation }) {
           {(lecture.boardImages || []).length > 0 ? (
             <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: 10 }}>
               {lecture.boardImages.map((img) => {
-                const uri = img?.filename
-                  ? `${API_BASE_URL}/uploads/${img.filename}`
-                  : img?.url;
+                const uri = img?.uri || img?.url;
                 return (
                   <Image
                     key={img.id}

@@ -21,9 +21,11 @@ export default function RecordLectureScreen({ route }) {
   const lecture = getLectureById(lectureId);
 
   const recordingRef = useRef(null);
+  const soundRef = useRef(null);
   const timerRef = useRef(null);
 
   const [status, setStatus] = useState('idle'); // idle | recording | paused | stopped
+  const [isPlaying, setIsPlaying] = useState(false);
   const [durationSeconds, setDurationSeconds] = useState(0);
   const [recordedUri, setRecordedUri] = useState(null);
   const [uploading, setUploading] = useState(false);
@@ -46,8 +48,42 @@ export default function RecordLectureScreen({ route }) {
       if (recordingRef.current) {
         recordingRef.current.stopAndUnloadAsync().catch(() => {});
       }
+      if (soundRef.current) {
+        soundRef.current.unloadAsync().catch(() => {});
+      }
     };
   }, []);
+
+  const togglePlayback = async () => {
+    const uri = recordedUri || lecture?.audioRecording?.uri || lecture?.audioRecording?.url;
+    if (!uri) {
+      showAlert('No Audio', 'Record or save an audio clip first.');
+      return;
+    }
+    try {
+      if (isPlaying && soundRef.current) {
+        await soundRef.current.stopAsync();
+        await soundRef.current.unloadAsync();
+        soundRef.current = null;
+        setIsPlaying(false);
+        return;
+      }
+      const { sound } = await Audio.Sound.createAsync({ uri });
+      soundRef.current = sound;
+      setIsPlaying(true);
+      sound.setOnPlaybackStatusUpdate((st) => {
+        if (st.didJustFinish) {
+          setIsPlaying(false);
+          sound.unloadAsync().catch(() => {});
+          soundRef.current = null;
+        }
+      });
+      await sound.playAsync();
+    } catch (err) {
+      setIsPlaying(false);
+      showAlert('Playback Error', err.message || 'Could not play saved audio.');
+    }
+  };
 
   const startTimer = () => {
     if (timerRef.current) clearInterval(timerRef.current);
@@ -267,10 +303,19 @@ export default function RecordLectureScreen({ route }) {
 
           {recordedUri ? (
             <AppButton
-              title="Upload & Transcribe Audio"
+              title="Save Audio to Device"
               onPress={handleUpload}
               loading={uploading}
               style={{ marginTop: 12, width: '100%' }}
+            />
+          ) : null}
+
+          {recordedUri || lecture?.audioRecording ? (
+            <AppButton
+              title={isPlaying ? 'Stop Playback' : 'Play Saved Audio'}
+              variant="secondary"
+              onPress={togglePlayback}
+              style={{ marginTop: 10, width: '100%' }}
             />
           ) : null}
 

@@ -16,7 +16,6 @@ import * as ImageManipulator from 'expo-image-manipulator';
 import { Ionicons } from '@expo/vector-icons';
 import { useLectures } from '../context/LectureContext';
 import { useSettings } from '../context/SettingsContext';
-import { API_BASE_URL } from '../services/api';
 import { showAlert, confirmAction } from '../utils/dialogs';
 import AppButton from '../components/AppButton';
 import AppTextInput from '../components/AppTextInput';
@@ -43,8 +42,7 @@ export default function CaptureBoardScreen({ route }) {
   const [ocrStatus, setOcrStatus] = useState('');
   const [selectedImageUrl, setSelectedImageUrl] = useState(null);
 
-  const getBoardImageUri = (img) =>
-    img?.filename ? `${API_BASE_URL}/uploads/${img.filename}` : img?.url;
+  const getBoardImageUri = (img) => img?.uri || img?.url || null;
 
   const compressImage = async (uri) => {
     const manipulated = await ImageManipulator.manipulateAsync(
@@ -197,9 +195,10 @@ export default function CaptureBoardScreen({ route }) {
             <Image source={{ uri: previewAsset.uri }} style={styles.previewImage} resizeMode="cover" />
             <View style={styles.buttonRow}>
               <AppButton
-                title="Upload & Run OCR"
+                title="Save Board Photo"
                 onPress={handleUpload}
                 loading={uploading}
+                disabled={uploading}
                 style={{ flex: 1 }}
               />
               <AppButton
