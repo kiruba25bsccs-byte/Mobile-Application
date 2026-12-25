@@ -1,0 +1,18 @@
+{
+  "name": "lecturelens",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LectureLens – Integrated Full-Stack Accessibility Application for hearing-impaired students",
+  "scripts": {
+    "install:all": "npm --prefix backend install && npm --prefix frontend install",
+    "dev": "node scripts/dev.js",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run web",
+    "start": "node scripts/dev.js",
+    "start:backend": "npm --prefix backend start",
+    "start:frontend": "npm --prefix frontend start",
+    "test": "npm --prefix backend test && npm --prefix frontend test",
+    "test:backend": "npm --prefix backend test",
+    "test:frontend": "npm --prefix frontend test"
+  }
+}

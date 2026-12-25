@@ -1,0 +1,60 @@
+{
+  "expo": {
+    "name": "LectureLens",
+    "slug": "lecturelens",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#1E3A8A"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.lecturelens.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "LectureLens needs camera access to photograph classroom boards and extract notes.",
+        "NSMicrophoneUsageDescription": "LectureLens needs microphone access to record lectures for transcription.",
+        "NSPhotoLibraryUsageDescription": "LectureLens needs photo library access to import classroom board photos."
+      }
+    },
+    "android": {
+      "package": "com.lecturelens.app",
+      "versionCode": 1,
+      "permissions": [
+        "CAMERA",
+        "RECORD_AUDIO",
+        "READ_MEDIA_IMAGES",
+        "READ_MEDIA_AUDIO",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE",
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS"
+      ],
+      "adaptiveIcon": {
+        "backgroundColor": "#1E3A8A"
+      }
+    },
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow LectureLens to photograph classroom boards for OCR note capture."
+        }
+      ],
+      [
+        "expo-av",
+        {
+          "microphonePermission": "Allow LectureLens to record classroom lectures for transcription."
+        }
+      ],
+      "expo-font"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "0e595b43-5027-46f9-a5f8-8f7192b98260"
+      }
+    },
+    "owner": "kiruba27"
+  }
+}

@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: lecturelens-backend
+    env: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: 5000
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGIN
+        value: "*"
+      - key: UPLOAD_DIR
+        value: /var/data/uploads
+      - key: DATA_FILE
+        value: /var/data/lecturelens-db.json
+      - key: OCR_SPACE_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+    disk:
+      name: lecturelens-data
+      mountPath: /var/data
+      sizeGB: 1
